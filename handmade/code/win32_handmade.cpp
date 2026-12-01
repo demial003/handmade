@@ -30,19 +30,11 @@ internal void drawGradient(int xOffset, int yOffset) {
   int pitch = width * bytesPerPixel;
   uint8 *row = static_cast<uint8 *>(bitmapMemory);
   for (int y = 0; y < bitmapHeight; y++) {
-    uint8 *pixel = static_cast<uint8 *>(row);
+    uint32 *pixel = reinterpret_cast<uint32 *>(row);
     for (int x = 0; x < bitmapWidth; x++) {
-      *pixel = static_cast<uint8>(x + xOffset);
-      ++pixel;
-
-      *pixel = static_cast<uint8>(y + yOffset);
-      ++pixel;
-
-      *pixel = 0;
-      ++pixel;
-
-      *pixel = 0;
-      ++pixel;
+      uint8 blue = x + xOffset;
+      uint8 green = y + yOffset;
+      *pixel++ = static_cast<uint8>(green << 8 | blue);
     }
     row += pitch;
   }
